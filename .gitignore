@@ -23,7 +23,3 @@ dist-ssr
 *.sln
 *.sw?
 
-# BLE MITM relay
-tools/ble-mitm/.venv/
-tools/ble-mitm/logs/
-__pycache__/

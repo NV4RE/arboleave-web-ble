@@ -3,6 +3,20 @@
 Read your Bluetooth smart scale (e.g. Arboleaf) directly from the browser instead of the vendor app.
 No server, no account: measurements are kept in `localStorage` and can be exported as CSV/JSON.
 
+## Use it
+
+Open the hosted page in Chrome or Edge, follow the instructions, and press **Connect**. Readings
+stay in your browser (localStorage); nothing is uploaded.
+
+## Publish on GitHub Pages
+
+`.github/workflows/deploy.yml` tests, builds and deploys the site on every push to `main`.
+
+1. Create an empty repository on GitHub (public, for free Pages hosting).
+2. Push this project to it (`git remote add origin … && git push -u origin main`).
+3. In the repository: **Settings → Pages → Source: GitHub Actions**.
+4. The site appears at `https://<user>.github.io/<repo>/` (HTTPS, as Web Bluetooth requires).
+
 ## Run
 
 ```sh
@@ -37,21 +51,6 @@ when the scale doesn't calculate them itself. Treat them as trends, not as medic
 Connect it, step on it, open **Bluetooth packet log** and copy it. Write a driver that implements
 `ScaleProtocol` (`src/lib/ble/types.ts`), add it to `PROTOCOLS` in `src/lib/ble/scale.ts`, and add its
 service UUID to `OPTIONAL_SERVICES` (Web Bluetooth hides services that aren't listed there).
-
-## Capturing the vendor app's traffic (`tools/ble-mitm/`)
-
-A Python relay that makes this laptop sit between the vendor app and the scale, logging every
-packet in both directions. It connects to the real scale, clones its GATT table and advertisement,
-and forwards everything the app sends.
-
-```sh
-cd tools/ble-mitm
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python ble_mitm.py            # or --address AA:BB:CC:DD:EE:FF
-```
-
-Logs are written to `tools/ble-mitm/logs/`. Linux + BlueZ only; the adapter must support the
-central and peripheral roles at the same time (check with `bluetoothctl show` → `Roles`).
 
 ## Credits & license note
 
